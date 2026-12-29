@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160f2d">
+<title>MAHSA | Dream World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --pink:#f5b9d6;
+ --purple:#ad8ce0;
+ --gold:#f5d9a5;
+ --dark:#160f2d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Vazirmatn,sans-serif;
+ color:white;
+ background:#160f2d;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;z-index:-3;
+ background:
+ radial-gradient(ellipse at 15% 20%,#74446e,transparent 42%),
+ radial-gradient(ellipse at 85% 70%,#39356d,transparent 45%),
+ linear-gradient(135deg,#160f2d,#291735,#17122e);
+}
+#particles{
+ position:fixed;inset:0;z-index:0;
+ pointer-events:none;overflow:hidden;
+}
+.particle{
+ position:absolute;bottom:-40px;
+ animation:rise linear infinite;
+ opacity:.8;
+}
+@keyframes rise{
+ to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+nav{
+ position:fixed;top:0;width:100%;z-index:10;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:16px 7%;
+ background:#180f2b88;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid #ffffff18;
+}
+.logo{
+ font-family:"Playfair Display",serif;
+ color:#f7c7df;font-size:25px;letter-spacing:5px;
+}
+nav a{
+ color:#ead9ed;text-decoration:none;
+ font-size:12px;margin:0 9px;
+ transition:.3s;
+}
+nav a:hover{color:#ffc6df}
+.hero{
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ text-align:center;padding:110px 20px 70px;
+ perspective:1200px;position:relative;z-index:1;
+}
+.hero-content{
+ width:min(750px,100%);
+ animation:enter 1.6s ease;
+}
+@keyframes enter{
+ from{opacity:0;transform:translateY(50px) rotateX(15deg)}
+ to{opacity:1;transform:translateY(0)}
+}
+.overline{
+ color:#f3c7e2;letter-spacing:5px;font-size:11px;
+}
+.hero-flower{
+ font-size:58px;display:inline-block;
+ filter:drop-shadow(0 0 25px #ffb5df);
+ animation:flower 15s linear infinite;
+}
+@keyframes flower{to{transform:rotate(360deg)}}
+.hero h1{
+ font:clamp(65px,15vw,135px) "Playfair Display",serif;
+ letter-spacing:12px;margin:20px 0;
+ color:#ffd5e9;
+ text-shadow:0 0 15px #e9a8d8,0 0 50px #ad77c5,0 15px 30px #0008;
+ animation:glow 4s ease-in-out infinite alternate;
+}
+@keyframes glow{
+ to{text-shadow:0 0 25px #ffc4e7,0 0 70px #c68ee8,0 15px 30px #0008}
+}
+.hero p{
+ color:#e7d5eb;line-height:2.5;font-size:15px;
+}
+.scroll{
+ margin-top:45px;font-size:12px;
+ color:#d8b9d8;letter-spacing:3px;
+ animation:bob 2s infinite;
+}
+@keyframes bob{50%{transform:translateY(8px)}}
+.section{
+ position:relative;z-index:1;
+ padding:90px 8%;text-align:center;
+}
+.heading{font-size:29px;color:#f9cce4;margin-bottom:12px}
+.sub{
+ font-size:11px;letter-spacing:4px;
+ color:#bda8d4;margin-bottom:40px;
+}
+.poem-card{
+ max-width:750px;margin:auto;padding:45px 25px;
+ background:linear-gradient(140deg,#ffffff19,#ffffff05);
+ border:1px solid #ffffff25;border-radius:30px;
+ backdrop-filter:blur(20px);
+ box-shadow:0 25px 70px #0004,inset 0 1px 15px #ffffff12;
+ transform-style:preserve-3d;
+ transition:transform .25s;
+}
+.poem-card .emoji{
+ font-size:42px;margin-bottom:20px;
+ filter:drop-shadow(0 0 15px #f7afd6);
+}
+.poem-card h3{color:#f7c5de;margin-bottom:20px}
+.poem-card p{line-height:3;color:#f0e4ef;font-size:15px}
+.poem-card small{
+ display:block;margin-top:20px;color:#d6afd2;
+ letter-spacing:3px;
+}
+.gallery{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;max-width:950px;margin:auto;
+}
+.tile{
+ min-height:190px;border-radius:25px;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:15px;
+ background:linear-gradient(145deg,#ffffff20,#ffffff07);
+ border:1px solid #ffffff22;
+ box-shadow:0 20px 40px #0003;
+ transition:.4s;
+ transform-style:preserve-3d;
+}
+.tile:hover{transform:translateY(-10px) rotateY(8deg) scale(1.03)}
+.tile span{
+ font-size:48px;
+ filter:drop-shadow(0 0 15px #ffc1e1);
+}
+.tile h3{font-size:14px;color:#f5d1e7}
+.quote{
+ padding:90px 10%;text-align:center;position:relative;
+ z-index:1;background:linear-gradient(120deg,#a16c9d33,#6d6eaa22);
+}
+.quote p{
+ font-size:clamp(18px,4vw,28px);
+ color:#f9d8ec;line-height:2.5;
+}
+.quote span{
+ display:block;margin-top:20px;
+ color:#d2b3db;font-size:12px;
+}
+footer{
+ position:relative;z-index:1;
+ padding:55px 15px;text-align:center;
+ background:#0e0b1d;border-top:1px solid #ffffff17;
+}
+footer h2{
+ font:32px "Playfair Display",serif;
+ letter-spacing:6px;color:#f7c5df;
+}
+footer p{font-size:11px;color:#aa9ab9;margin-top:17px}
+.floating-flower{
+ position:fixed;pointer-events:none;z-index:2;
+ animation:drift 8s ease-in-out infinite;
+ filter:drop-shadow(0 0 12px #f8b9dc);
+}
+@keyframes drift{
+ 0%,100%{transform:translateY(0) rotate(-10deg)}
+ 50%{transform:translateY(-35px) rotate(20deg)}
+}
+@media(max-width:650px){
+ nav{padding:13px 4%}
+ nav a{margin:0 4px;font-size:10px}
+ .gallery{grid-template-columns:1fr 1fr}
+ .section{padding:70px 6%}
+ .hero h1{letter-spacing:5px}
+}
+@media(max-width:380px){
+ nav a{font-size:9px;margin:0 2px}
+ .gallery{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<nav>
+ <div class="logo">MAHSA.</div>
+ <div>
+  <a href="#home">خانه</a>
+  <a href="#poem">شعر</a>
+  <a href="#dreams">دنیای خیال</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="overline">A WORLD MADE OF DREAMS</div>
+  <div class="hero-flower">🌸</div>
+  <h1>MAHSA</h1>
+  <p>
+   بعضی زیبایی‌ها را نمی‌شود توضیح داد؛<br>
+   باید آن‌ها را در سکوت احساس کرد...
+  </p>
+  <div class="scroll">✧ SCROLL TO EXPLORE ✧</div>
+ </div>
+</header>
+
+<section class="section" id="poem">
+ <h2 class="heading">شعر یک رؤیا</h2>
+ <div class="sub">A POETIC MOMENT</div>
+
+ <div class="poem-card" id="card">
+  <div class="emoji">🦋</div>
+  <h3>دختر فصل بهار</h3>
+  <p>
+   شبیه عطر گل در کوچه‌های بهار است،<br>
+   شبیه نور ماه در دل شب تار است.<br>
+   نه با ستاره‌ها، نه با گل‌ها قابل قیاس،<br>
+   زیبایی‌اش حکایتی فراتر از گفتار است.<br>
+   اگر جهان پر از هزار رنگ و نقش باشد،<br>
+   هنوز هم قصه‌اش پر از شکوه و اسرار است.
+  </p>
+  <small>✧ A LITTLE POEM ✧</small>
+ </div>
+</section>
+
+<section class="section" id="dreams">
+ <h2 class="heading">دنیای جادویی</h2>
+ <div class="sub">LITTLE THINGS, BIG MAGIC</div>
+
+ <div class="gallery">
+  <div class="tile"><span>🌷</span><h3>زیبایی</h3></div>
+  <div class="tile"><span>🦋</span><h3>آزادی</h3></div>
+  <div class="tile"><span>🌙</span><h3>آرامش</h3></div>
+  <div class="tile"><span>💎</span><h3>درخشش</h3></div>
+  <div class="tile"><span>✨</span><h3>جادو</h3></div>
+  <div class="tile"><span>🎀</span><h3>لطافت</h3></div>
+ </div>
+</section>
+
+<div class="quote">
+ <p>
+  «قرار نیست شبیه ستاره‌ها باشی؛<br>
+  گاهی کافی‌ست آسمان خودت را بسازی.»
+ </p>
+ <span>♡ MAHSA'S DREAM WORLD ♡</span>
+</div>
+
+<footer>
+ <h2>MAHSA.</h2>
+ <p>A BEAUTIFUL WORLD OF DREAMS & MAGIC</p>
+ <p>© 2026 · MADE WITH ♡</p>
+</footer>
+
+<!-- موزیک پس‌زمینه؛ فایل music.mp3 کنار index.html باشد -->
+<audio id="backgroundMusic" autoplay loop preload="auto">
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// موزیک آرام و بدون دکمه
+const music=document.getElementById("backgroundMusic");
+music.volume=0.22;
+
+async function startMusic(){
+ try{
+  await music.play();
+  document.removeEventListener("pointerdown",startMusic);
+  document.removeEventListener("keydown",startMusic);
+ }catch(e){}
+}
+window.addEventListener("load",startMusic);
+document.addEventListener("pointerdown",startMusic);
+document.addEventListener("keydown",startMusic);
+
+// صدای کارتونی نام مهسا
+function sayMahsa(){
+ if(!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance("Mahsa");
+ msg.lang="en-US";
+ msg.pitch=1.9;
+ msg.rate=.75;
+ msg.volume=1;
+ speechSynthesis.speak(msg);
+}
+
+// اجرای صدای نام در اولین تعامل
+let voicePlayed=false;
+function firstVoice(){
+ if(voicePlayed)return;
+ voicePlayed=true;
+ sayMahsa();
+}
+document.addEventListener("pointerdown",firstVoice,{once:true});
+
+// ذرات نور و گلبرگ
+const symbols=["✧","♡","✦","🌸","✨","🦋","⋆"];
+for(let i=0;i<45;i++){
+ const p=document.createElement("span");
+ p.className="particle";
+ p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ p.style.left=Math.random()*100+"%";
+ p.style.animationDuration=8+Math.random()*15+"s";
+ p.style.animationDelay=-Math.random()*18+"s";
+ p.style.fontSize=12+Math.random()*20+"px";
+ document.getElementById("particles").appendChild(p);
+}
+
+// گل‌های تزئینی شناور
+["🌸","🌷","🦋"].forEach((symbol,i)=>{
+ const f=document.createElement("div");
+ f.className="floating-flower";
+ f.textContent=symbol;
+ f.style.left=(8+i*40)+"%";
+ f.style.top=(30+i*20)+"%";
+ f.style.fontSize="30px";
+ f.style.animationDelay=i+"s";
+ document.body.appendChild(f);
+});
+
+// افکت سه بعدی کارت با حرکت موس
+const card=document.getElementById("card");
+document.addEventListener("mousemove",e=>{
+ if(window.innerWidth<700)return;
+ const x=(e.clientX/window.innerWidth-.5)*12;
+ const y=(e.clientY/window.innerHeight-.5)*-12;
+ card.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+});
+document.addEventListener("mouseleave",()=>{
+ card.style.transform="rotateY(0) rotateX(0)";
+});
+
+// افکت لمس موبایل
+card.addEventListener("touchmove",e=>{
+ const t=e.touches[0];
+ const x=(t.clientX/window.innerWidth-.5)*8;
+ card.style.transform=`rotateY(${x}deg)`;
+},{passive:true});
+card.addEventListener("touchend",()=>{
+ card.style.transform="rotateY(0) rotateX(0)";
+});
+</script>
+
+</body>
+</html>
